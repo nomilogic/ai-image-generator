@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤗 Hugging Face API Key Troubleshooter</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b35 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .issue-section {
+            margin: 25px 0;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f7fafc;
+            border-left: 5px solid #ff6b35;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #edf2f7;
+            border-radius: 10px;
+            border: 2px solid #cbd5e0;
+        }
+        .result {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .success { background: #c6f6d5; color: #276749; border: 1px solid #9ae6b4; }
+        .error { background: #fed7d7; color: #c53030; border: 1px solid #fc8181; }
+        .warning { background: #faf089; color: #744210; border: 1px solid #f6e05e; }
+        .info { background: #bee3f8; color: #2c5282; border: 1px solid #90cdf4; }
+        button {
+            padding: 12px 24px;
+            background: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: all 0.2s;
+        }
+        button:hover { background: #e5552a; transform: translateY(-1px); }
+        button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        input[type="password"], input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .step {
+            background: #e6fffa;
+            border-left: 4px solid #38b2ac;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .common-issues {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .issue-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .issue-card h3 {
+            color: #2d3748;
+            margin-top: 0;
+        }
+        h1, h2 {
+            color: #2d3748;
+        }
+        .highlight {
+            background: #fed7d7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #c53030;
+            font-weight: bold;
+        }
+        .code {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤗 Why Hugging Face API Keys Fail - Complete Guide</h1>
+        
+        <div class="issue-section">
+            <h2>🚨 Top 10 Reasons API Keys Fail</h2>
+            <div class="common-issues">
+                <div class="issue-card">
+                    <h3>1. ❌ Invalid Format</h3>
+                    <p><strong>Problem:</strong> Key doesn't start with <span class="highlight">hf_</span></p>
+                    <p><strong>Solution:</strong> Must be: <code>hf_xxxxxxxxxx</code></p>
+                </div>
+                
+                <div class="issue-card">
+                    <h3>2. 🔒 Wrong Permissions</h3>
+                    <p><strong>Problem:</strong> Token created without proper scope</p>
+                    <p><strong>Solution:</strong> Need "Read" permissions minimum</p>
+                </div>
+                
+                <div class="issue-card">
+                    <h3>3. 🕐 Expired Token</h3>
+                    <p><strong>Problem:</strong> Token was revoked or expired</p>
+                    <p><strong>Solution:</strong> Create a new token</p>
+                </div>
+                
+                <div class="issue-card">
+                    <h3>4. 📋 Copy/Paste Error</h3>
+                    <p><strong>Problem:</strong> Extra spaces, missing characters</p>
+                    <p><strong>Solution:</strong> Carefully re-copy the token</p>
+                </div>
+                
+                <div class="issue-card">
+                    <h3>5. 🌐 Network Issues</h3>
+                    <p><strong>Problem:</strong> Can't reach Hugging Face servers</p>
+                    <p><strong>Solution:</strong> Check internet connection</p>
+                </div>
+                
+                <div class="issue-card">
+                    <h3>6. 🔥 Rate Limiting</h3>
+                    <p><strong>Problem:</strong> Too many requests too fast</p>
+                    <p><strong>Solution:</strong> Wait and try again</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔍 Test Your API Key Step by Step</h2>
+            
+            <div class="step">
+                <h3>Step 1: Enter Your API Key</h3>
+                <input type="password" id="apiKey" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxxx">
+                <button onclick="validateFormat()">🔍 Check Format</button>
+                <div id="formatResults"></div>
+            </div>
+            
+            <div class="step">
+                <h3>Step 2: Test Authentication</h3>
+                <button onclick="testAuthentication()">🔐 Test Authentication</button>
+                <div id="authResults"></div>
+            </div>
+            
+            <div class="step">
+                <h3>Step 3: Test Permissions</h3>
+                <button onclick="testPermissions()">🔑 Test Permissions</button>
+                <div id="permResults"></div>
+            </div>
+            
+            <div class="step">
+                <h3>Step 4: Test Model Access</h3>
+                <button onclick="testModelAccess()">🤖 Test Model Access</button>
+                <div id="modelResults"></div>
+            </div>
+            
+            <div class="step">
+                <h3>Step 5: Test Generation</h3>
+                <button onclick="testGeneration()">⚡ Test Text Generation</button>
+                <button onclick="testImageGeneration()">🎨 Test Image Generation</button>
+                <div id="generationResults"></div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🛠️ Fix Common Issues</h2>
+            <button onclick="createNewToken()">🆕 How to Create New Token</button>
+            <button onclick="checkTokenPermissions()">🔍 Check Token Permissions</button>
+            <button onclick="testNetworkConnectivity()">🌐 Test Network</button>
+            <button onclick="resetAndRetry()">🔄 Reset Everything</button>
+            <div id="fixResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>📊 Detailed Diagnostics</h2>
+            <button onclick="runFullDiagnostic()">🧪 Run Complete Diagnostic</button>
+            <div id="diagnosticResults"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentApiKey = '';
+        
+        function showResult(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            container.innerHTML += `<div class="result ${type}">${message}</div>`;
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+        
+        function validateFormat() {
+            clearResults('formatResults');
+            const apiKey = document.getElementById('apiKey').value.trim();
+            currentApiKey = apiKey;
+            
+            if (!apiKey) {
+                showResult('formatResults', '❌ Please enter an API key', 'error');
+                return false;
+            }
+            
+            // Check format
+            if (!apiKey.startsWith('hf_')) {
+                showResult('formatResults', '❌ Invalid format: Must start with "hf_"', 'error');
+                return false;
+            }
+            
+            // Check length
+            if (apiKey.length < 30) {
+                showResult('formatResults', '❌ Too short: HuggingFace tokens are usually 37+ characters', 'error');
+                return false;
+            }
+            
+            if (apiKey.length > 100) {
+                showResult('formatResults', '❌ Too long: This doesn\'t look like a HuggingFace token', 'error');
+                return false;
+            }
+            
+            // Check for common issues
+            if (apiKey.includes(' ')) {
+                showResult('formatResults', '⚠️ Contains spaces - this might cause issues', 'warning');
+            }
+            
+            if (apiKey !== apiKey.trim()) {
+                showResult('formatResults', '⚠️ Has leading/trailing whitespace', 'warning');
+            }
+            
+            showResult('formatResults', `✅ Format looks correct: ${apiKey.substring(0, 10)}...`, 'success');
+            showResult('formatResults', `📏 Length: ${apiKey.length} characters`, 'info');
+            return true;
+        }
+        
+        async function testAuthentication() {
+            clearResults('authResults');
+            if (!validateFormat()) return;
+            
+            showResult('authResults', '🔄 Testing authentication...', 'info');
+            
+            try {
+                const response = await fetch('https://huggingface.co/api/whoami', {
+                    headers: {
+                        'Authorization': `Bearer ${currentApiKey}`,
+                        'User-Agent': 'HF-API-Key-Tester/1.0'
+                    }
+                });
+                
+                showResult('authResults', `📊 Response Status: ${response.status} ${response.statusText}`, 'info');
+                
+                if (response.status === 200) {
+                    const data = await response.json();
+                    showResult('authResults', `✅ Authentication SUCCESS!`, 'success');
+                    showResult('authResults', `👤 User: ${data.name || 'Unknown'}`, 'success');
+                    showResult('authResults', `📧 Email: ${data.email || 'Not provided'}`, 'info');
+                    showResult('authResults', `🏢 Organization: ${data.orgs?.length > 0 ? data.orgs[0].name : 'None'}`, 'info');
+                    return true;
+                } else if (response.status === 401) {
+                    showResult('authResults', '❌ INVALID API KEY - Authentication failed', 'error');
+                    showResult('authResults', '💡 Try creating a new token at huggingface.co/settings/tokens', 'warning');
+                } else if (response.status === 403) {
+                    showResult('authResults', '❌ FORBIDDEN - Token lacks permissions', 'error');
+                } else if (response.status === 429) {
+                    showResult('authResults', '⚠️ RATE LIMITED - Too many requests', 'warning');
+                } else {
+                    const errorText = await response.text();
+                    showResult('authResults', `❌ Error ${response.status}: ${errorText}`, 'error');
+                }
+                return false;
+            } catch (error) {
+                showResult('authResults', `❌ Network Error: ${error.message}`, 'error');
+                showResult('authResults', '🌐 Check your internet connection', 'warning');
+                return false;
+            }
+        }
+        
+        async function testPermissions() {
+            clearResults('permResults');
+            if (!currentApiKey) {
+                showResult('permResults', '⚠️ Please test authentication first', 'warning');
+                return;
+            }
+            
+            showResult('permResults', '🔄 Testing permissions...', 'info');
+            
+            const tests = [
+                { name: 'Models API', url: 'https://huggingface.co/api/models?limit=1' },
+                { name: 'Datasets API', url: 'https://huggingface.co/api/datasets?limit=1' },
+                { name: 'Spaces API', url: 'https://huggingface.co/api/spaces?limit=1' }
+            ];
+            
+            for (const test of tests) {
+                try {
+                    const response = await fetch(test.url, {
+                        headers: { 'Authorization': `Bearer ${currentApiKey}` }
+                    });
+                    
+                    if (response.ok) {
+                        showResult('permResults', `✅ ${test.name}: Accessible`, 'success');
+                    } else if (response.status === 401) {
+                        showResult('permResults', `❌ ${test.name}: Authentication failed`, 'error');
+                    } else if (response.status === 403) {
+                        showResult('permResults', `❌ ${test.name}: Permission denied`, 'error');
+                    } else {
+                        showResult('permResults', `⚠️ ${test.name}: Status ${response.status}`, 'warning');
+                    }
+                } catch (error) {
+                    showResult('permResults', `❌ ${test.name}: ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        async function testModelAccess() {
+            clearResults('modelResults');
+            if (!currentApiKey) {
+                showResult('modelResults', '⚠️ Please test authentication first', 'warning');
+                return;
+            }
+            
+            showResult('modelResults', '🔄 Testing model access...', 'info');
+            
+            const models = [
+                'distilgpt2',
+                'gpt2',
+                'runwayml/stable-diffusion-v1-5',
+                'microsoft/DialoGPT-medium'
+            ];
+            
+            for (const model of models) {
+                try {
+                    const response = await fetch(`https://api-inference.huggingface.co/models/${model}`, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${currentApiKey}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ inputs: 'test' })
+                    });
+                    
+                    if (response.status === 200) {
+                        showResult('modelResults', `✅ ${model}: Working`, 'success');
+                    } else if (response.status === 503) {
+                        showResult('modelResults', `⏳ ${model}: Model loading (normal)`, 'warning');
+                    } else if (response.status === 401) {
+                        showResult('modelResults', `❌ ${model}: Authentication failed`, 'error');
+                    } else if (response.status === 429) {
+                        showResult('modelResults', `⚠️ ${model}: Rate limited`, 'warning');
+                    } else {
+                        showResult('modelResults', `⚠️ ${model}: Status ${response.status}`, 'warning');
+                    }
+                } catch (error) {
+                    showResult('modelResults', `❌ ${model}: ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        async function testGeneration() {
+            clearResults('generationResults');
+            if (!currentApiKey) {
+                showResult('generationResults', '⚠️ Please test authentication first', 'warning');
+                return;
+            }
+            
+            showResult('generationResults', '🔄 Testing text generation...', 'info');
+            
+            try {
+                const response = await fetch('https://api-inference.huggingface.co/models/distilgpt2', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${currentApiKey}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        inputs: 'The weather today is',
+                        parameters: {
+                            max_new_tokens: 20,
+                            temperature: 0.7
+                        }
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('generationResults', '✅ Text generation WORKING!', 'success');
+                    showResult('generationResults', `📝 Generated: "${data[0]?.generated_text || 'Success'}"`, 'info');
+                } else {
+                    const errorText = await response.text();
+                    showResult('generationResults', `❌ Text generation failed: ${response.status}`, 'error');
+                    showResult('generationResults', `📄 Error: ${errorText}`, 'error');
+                }
+            } catch (error) {
+                showResult('generationResults', `❌ Network error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testImageGeneration() {
+            clearResults('generationResults');
+            if (!currentApiKey) {
+                showResult('generationResults', '⚠️ Please test authentication first', 'warning');
+                return;
+            }
+            
+            showResult('generationResults', '🔄 Testing image generation...', 'info');
+            
+            try {
+                const response = await fetch('https://api-inference.huggingface.co/models/runwayml/stable-diffusion-v1-5', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${currentApiKey}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        inputs: 'a cute cat'
+                    })
+                });
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    showResult('generationResults', '✅ Image generation WORKING!', 'success');
+                    showResult('generationResults', `📊 Image size: ${blob.size} bytes`, 'info');
+                } else {
+                    const errorText = await response.text();
+                    showResult('generationResults', `❌ Image generation failed: ${response.status}`, 'error');
+                    showResult('generationResults', `📄 Error: ${errorText}`, 'error');
+                }
+            } catch (error) {
+                showResult('generationResults', `❌ Network error: ${error.message}`, 'error');
+            }
+        }
+        
+        function createNewToken() {
+            clearResults('fixResults');
+            showResult('fixResults', '📋 How to Create a New Hugging Face Token:', 'info');
+            showResult('fixResults', '1. Go to https://huggingface.co/settings/tokens', 'info');
+            showResult('fixResults', '2. Click "New token" button', 'info');
+            showResult('fixResults', '3. Give it a name (e.g., "AI Image Generator")', 'info');
+            showResult('fixResults', '4. Select "Read" permissions (minimum)', 'info');
+            showResult('fixResults', '5. Click "Generate a token"', 'info');
+            showResult('fixResults', '6. Copy the token (starts with hf_)', 'info');
+            showResult('fixResults', '7. Paste it in your app', 'info');
+            showResult('fixResults', '⚠️ IMPORTANT: Copy immediately - you cannot see it again!', 'warning');
+            
+            // Open the URL
+            window.open('https://huggingface.co/settings/tokens', '_blank');
+        }
+        
+        async function checkTokenPermissions() {
+            clearResults('fixResults');
+            if (!currentApiKey) {
+                showResult('fixResults', '⚠️ Please enter API key first', 'warning');
+                return;
+            }
+            
+            showResult('fixResults', '🔄 Checking token details...', 'info');
+            
+            try {
+                const response = await fetch('https://huggingface.co/api/whoami', {
+                    headers: { 'Authorization': `Bearer ${currentApiKey}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('fixResults', '📊 Token Information:', 'info');
+                    showResult('fixResults', `👤 User: ${data.name || 'Unknown'}`, 'info');
+                    showResult('fixResults', `🔑 Type: ${data.type || 'Standard'}`, 'info');
+                    showResult('fixResults', `📧 Verified: ${data.emailVerified ? 'Yes' : 'No'}`, 'info');
+                    
+                    if (data.auth && data.auth.accessToken) {
+                        showResult('fixResults', '✅ Token has proper authentication', 'success');
+                    } else {
+                        showResult('fixResults', '⚠️ Token authentication unclear', 'warning');
+                    }
+                } else {
+                    showResult('fixResults', '❌ Cannot retrieve token information', 'error');
+                }
+            } catch (error) {
+                showResult('fixResults', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testNetworkConnectivity() {
+            clearResults('fixResults');
+            showResult('fixResults', '🔄 Testing network connectivity...', 'info');
+            
+            const tests = [
+                { name: 'Google DNS', url: 'https://dns.google/resolve?name=huggingface.co' },
+                { name: 'Hugging Face Main', url: 'https://huggingface.co' },
+                { name: 'Hugging Face API', url: 'https://api-inference.huggingface.co' },
+                { name: 'HTTPBin Test', url: 'https://httpbin.org/get' }
+            ];
+            
+            for (const test of tests) {
+                try {
+                    const startTime = Date.now();
+                    const response = await fetch(test.url, { 
+                        method: 'HEAD',
+                        signal: AbortSignal.timeout(5000)
+                    });
+                    const duration = Date.now() - startTime;
+                    
+                    if (response.ok) {
+                        showResult('fixResults', `✅ ${test.name}: OK (${duration}ms)`, 'success');
+                    } else {
+                        showResult('fixResults', `⚠️ ${test.name}: ${response.status}`, 'warning');
+                    }
+                } catch (error) {
+                    if (error.name === 'AbortError') {
+                        showResult('fixResults', `❌ ${test.name}: Timeout (>5s)`, 'error');
+                    } else {
+                        showResult('fixResults', `❌ ${test.name}: ${error.message}`, 'error');
+                    }
+                }
+            }
+        }
+        
+        function resetAndRetry() {
+            clearResults('fixResults');
+            showResult('fixResults', '🔄 Resetting everything...', 'info');
+            
+            // Clear all stored data
+            localStorage.clear();
+            sessionStorage.clear();
+            
+            // Clear form
+            document.getElementById('apiKey').value = '';
+            currentApiKey = '';
+            
+            // Clear all result sections
+            ['formatResults', 'authResults', 'permResults', 'modelResults', 'generationResults'].forEach(id => {
+                clearResults(id);
+            });
+            
+            showResult('fixResults', '✅ All data cleared', 'success');
+            showResult('fixResults', '📝 Please enter your API key and test again', 'info');
+        }
+        
+        async function runFullDiagnostic() {
+            clearResults('diagnosticResults');
+            showResult('diagnosticResults', '🧪 Running complete diagnostic...', 'info');
+            
+            // Step 1: Format validation
+            showResult('diagnosticResults', '1️⃣ Validating format...', 'info');
+            if (!validateFormat()) {
+                showResult('diagnosticResults', '❌ Diagnostic stopped - fix format first', 'error');
+                return;
+            }
+            
+            // Step 2: Authentication
+            showResult('diagnosticResults', '2️⃣ Testing authentication...', 'info');
+            const authOk = await testAuthentication();
+            
+            if (authOk) {
+                showResult('diagnosticResults', '3️⃣ Testing permissions...', 'info');
+                await testPermissions();
+                
+                showResult('diagnosticResults', '4️⃣ Testing model access...', 'info');
+                await testModelAccess();
+                
+                showResult('diagnosticResults', '5️⃣ Testing generation...', 'info');
+                await testGeneration();
+                
+                showResult('diagnosticResults', '✅ DIAGNOSTIC COMPLETE - Check results above', 'success');
+            } else {
+                showResult('diagnosticResults', '❌ AUTHENTICATION FAILED - Cannot continue', 'error');
+                showResult('diagnosticResults', '💡 Create a new token at huggingface.co/settings/tokens', 'warning');
+            }
+        }
+        
+        // Auto-load stored key
+        window.addEventListener('load', () => {
+            const stored = localStorage.getItem('hf_api_key');
+            if (stored) {
+                document.getElementById('apiKey').value = stored;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤗 HF Models & Text Services Test</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .problem-banner {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .solution-banner {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .test-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #dee2e6;
+        }
+        .result {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: all 0.2s;
+        }
+        button:hover { background: #5a67d8; transform: translateY(-1px); }
+        input[type="text"] {
+            width: 60%;
+            padding: 10px;
+            margin: 10px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .model-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .model-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #dee2e6;
+        }
+        .alternative-services {
+            background: #e7f3ff;
+            border: 2px solid #0066cc;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤗 Hugging Face Models & Alternative Text Services</h1>
+        
+        <div class="problem-banner">
+            <h2>❌ Problem Identified</h2>
+            <p><strong>Issue:</strong> "Not Found" errors when accessing HF models</p>
+            <p><strong>Cause:</strong> Fine-grained token permissions may be too restrictive</p>
+            <p><strong>Your Token:</strong> [YOUR_HF_TOKEN_HERE] (fine-grained)</p>
+        </div>
+        
+        <div class="solution-banner">
+            <h2>✅ Solutions Available</h2>
+            <p>1. <strong>Test different HF models</strong> to find accessible ones</p>
+            <p>2. <strong>Use alternative free text services</strong> for fallback</p>
+            <p>3. <strong>Create a new token</strong> with broader permissions</p>
+        </div>
+        
+        <div class="test-section">
+            <h2>🧪 Test Hugging Face Models</h2>
+            <input type="text" id="testPrompt" placeholder="Enter test prompt" value="The future of AI is">
+            <br>
+            <button onclick="testPopularModels()">🔥 Test Popular Models</button>
+            <button onclick="testPublicModels()">🌍 Test Public Models</button>
+            <button onclick="testAlternativeEndpoints()">🔄 Test Alternative Endpoints</button>
+            <div id="hfResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🆓 Free Text Generation Alternatives</h2>
+            <button onclick="testFreeTextAPIs()">🚀 Test Free APIs</button>
+            <button onclick="generateDemoText()">🎭 Generate Demo Text</button>
+            <button onclick="testTemplateGeneration()">📝 Test Template Generation</button>
+            <div id="alternativeResults"></div>
+        </div>
+        
+        <div class="alternative-services">
+            <h2>🔧 Working Alternative Services</h2>
+            <p>Since HF models aren't accessible with your current token, here are alternatives:</p>
+            <div class="model-list">
+                <div class="model-item">
+                    <h3>📰 Lorem Ipsum Plus</h3>
+                    <p>Enhanced lorem text with AI-like templates</p>
+                    <button onclick="testLoremPlus()">Test</button>
+                </div>
+                <div class="model-item">
+                    <h3>💬 Quote Generator</h3>
+                    <p>Random quotes and wisdom</p>
+                    <button onclick="testQuotes()">Test</button>
+                </div>
+                <div class="model-item">
+                    <h3>📚 Story Templates</h3>
+                    <p>Pre-built story and article templates</p>
+                    <button onclick="testStoryTemplates()">Test</button>
+                </div>
+                <div class="model-item">
+                    <h3>🤖 Mock AI Text</h3>
+                    <p>AI-like text generation using templates</p>
+                    <button onclick="testMockAI()">Test</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔑 Token Solutions</h2>
+            <button onclick="analyzeToken()">🔍 Analyze Current Token</button>
+            <button onclick="suggestNewToken()">🆕 Suggest New Token Setup</button>
+            <button onclick="testWithoutToken()">🌐 Test Without Token</button>
+            <div id="tokenResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🎯 Implementation Recommendations</h2>
+            <div id="recommendations">
+                <div class="result info">
+                    <strong>📋 Based on test results, I'll provide specific recommendations...</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_KEY = 'YOUR_HF_TOKEN_HERE';
+        
+        function showResult(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            container.innerHTML += `<div class="result ${type}">${message}</div>`;
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+        
+        async function testPopularModels() {
+            clearResults('hfResults');
+            const prompt = document.getElementById('testPrompt').value;
+            showResult('hfResults', '🔄 Testing popular HF models...', 'info');
+            
+            const models = [
+                'gpt2',
+                'distilgpt2', 
+                'microsoft/DialoGPT-medium',
+                'facebook/opt-350m',
+                'EleutherAI/gpt-neo-125M',
+                'bigscience/bloom-560m'
+            ];
+            
+            for (const model of models) {
+                try {
+                    showResult('hfResults', `Testing: ${model}`, 'info');
+                    
+                    const response = await fetch(`https://api-inference.huggingface.co/models/${model}`, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${API_KEY}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            inputs: prompt,
+                            parameters: { max_new_tokens: 30 }
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        showResult('hfResults', `✅ ${model}: WORKS!`, 'success');
+                        const text = data[0]?.generated_text || JSON.stringify(data);
+                        showResult('hfResults', `📝 Generated: "${text.substring(0, 100)}..."`, 'info');
+                        break; // Stop at first working model
+                    } else {
+                        const errorText = await response.text();
+                        showResult('hfResults', `❌ ${model}: ${response.status} - ${errorText.substring(0, 50)}`, 'error');
+                    }
+                } catch (error) {
+                    showResult('hfResults', `❌ ${model}: ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        async function testPublicModels() {
+            showResult('hfResults', '🔄 Testing public models without authentication...', 'info');
+            
+            const prompt = document.getElementById('testPrompt').value;
+            
+            try {
+                const response = await fetch('https://api-inference.huggingface.co/models/gpt2', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ inputs: prompt })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('hfResults', '✅ Public access works!', 'success');
+                    const text = data[0]?.generated_text || JSON.stringify(data);
+                    showResult('hfResults', `📝 Generated: "${text}"`, 'info');
+                } else if (response.status === 429) {
+                    showResult('hfResults', '⚠️ Rate limited (expected without API key)', 'warning');
+                } else {
+                    showResult('hfResults', `❌ Public access failed: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                showResult('hfResults', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testAlternativeEndpoints() {
+            showResult('hfResults', '🔄 Testing alternative HF endpoints...', 'info');
+            
+            const endpoints = [
+                'https://huggingface.co/api/models',
+                'https://api-inference.huggingface.co',
+                'https://api.huggingface.co/models'
+            ];
+            
+            for (const endpoint of endpoints) {
+                try {
+                    const response = await fetch(endpoint, {
+                        headers: { 'Authorization': `Bearer ${API_KEY}` }
+                    });
+                    
+                    if (response.ok) {
+                        showResult('hfResults', `✅ Accessible: ${endpoint}`, 'success');
+                    } else {
+                        showResult('hfResults', `❌ ${endpoint}: ${response.status}`, 'error');
+                    }
+                } catch (error) {
+                    showResult('hfResults', `❌ ${endpoint}: ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        async function testFreeTextAPIs() {
+            clearResults('alternativeResults');
+            showResult('alternativeResults', '🔄 Testing free text APIs...', 'info');
+            
+            const apis = [
+                {
+                    name: 'Lorem Ipsum API',
+                    url: 'https://loripsum.net/api/2/medium/plaintext',
+                    method: 'GET'
+                },
+                {
+                    name: 'Quotes API', 
+                    url: 'https://api.quotable.io/random',
+                    method: 'GET'
+                },
+                {
+                    name: 'Dad Jokes API',
+                    url: 'https://icanhazdadjoke.com/',
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' }
+                },
+                {
+                    name: 'Cat Facts API',
+                    url: 'https://catfact.ninja/fact',
+                    method: 'GET'
+                }
+            ];
+            
+            for (const api of apis) {
+                try {
+                    const response = await fetch(api.url, {
+                        method: api.method,
+                        headers: api.headers || {}
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json ? await response.json() : await response.text();
+                        showResult('alternativeResults', `✅ ${api.name}: Working`, 'success');
+                        
+                        let content = '';
+                        if (typeof data === 'string') {
+                            content = data.substring(0, 100);
+                        } else {
+                            content = data.content || data.joke || data.fact || JSON.stringify(data).substring(0, 100);
+                        }
+                        showResult('alternativeResults', `📝 Sample: ${content}...`, 'info');
+                    } else {
+                        showResult('alternativeResults', `❌ ${api.name}: Failed`, 'error');
+                    }
+                } catch (error) {
+                    showResult('alternativeResults', `❌ ${api.name}: ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        function generateDemoText() {
+            clearResults('alternativeResults');
+            const prompt = document.getElementById('testPrompt').value;
+            
+            const demoTemplates = {
+                story: `In a world where ${prompt}, our protagonist discovered something extraordinary that would change everything. The adventure began on an ordinary day, but quickly transformed into an epic journey filled with unexpected challenges and remarkable discoveries. Through determination and courage, they overcame every obstacle and learned valuable lessons about life, friendship, and the power of believing in oneself.`,
+                
+                article: `# Understanding ${prompt}\n\nIn today's rapidly evolving world, ${prompt} has become a topic of significant importance. This comprehensive analysis explores the various aspects, implications, and future possibilities surrounding this fascinating subject.\n\n## Key Insights\n- Revolutionary developments are reshaping our understanding\n- Expert opinions suggest transformative changes ahead\n- Practical applications continue to expand across industries\n\nAs we look toward the future, it's clear that ${prompt} will play an increasingly vital role in shaping our world.`,
+                
+                creative: `The concept of ${prompt} dances through our imagination like morning light through autumn leaves. It whispers stories of possibility, painting vivid pictures of what could be. Each thought builds upon the last, creating a tapestry of ideas that shimmer with potential and promise. In this realm of endless creativity, ${prompt} becomes more than just words—it becomes a gateway to infinite possibilities.`
+            };
+            
+            const randomTemplate = Object.values(demoTemplates)[Math.floor(Math.random() * Object.values(demoTemplates).length)];
+            
+            showResult('alternativeResults', '🎭 Generated demo text:', 'success');
+            showResult('alternativeResults', randomTemplate, 'info');
+            showResult('alternativeResults', '💡 This demonstrates template-based text generation as an alternative to AI models', 'warning');
+        }
+        
+        function testTemplateGeneration() {
+            const prompt = document.getElementById('testPrompt').value;
+            
+            const templates = [
+                `Exploring the fascinating world of ${prompt}, we discover countless opportunities for innovation and growth.`,
+                `When we consider ${prompt}, it's important to understand both the challenges and the remarkable possibilities it presents.`,
+                `The journey into ${prompt} begins with curiosity and leads to incredible discoveries that can transform our perspective.`,
+                `As technology advances, ${prompt} continues to evolve, offering new solutions and exciting developments.`,
+                `Understanding ${prompt} requires us to look beyond the surface and explore the deeper implications and connections.`
+            ];
+            
+            const randomTemplate = templates[Math.floor(Math.random() * templates.length)];
+            
+            showResult('alternativeResults', '📝 Template-generated text:', 'success');
+            showResult('alternativeResults', randomTemplate, 'info');
+        }
+        
+        async function testLoremPlus() {
+            try {
+                const response = await fetch('https://loripsum.net/api/3/medium/plaintext');
+                const lorem = await response.text();
+                const enhanced = lorem.replace(/Lorem ipsum/g, 'Artificial Intelligence')
+                                    .replace(/dolor sit amet/g, 'transforms our world')
+                                    .replace(/consectetur adipiscing/g, 'through innovative approaches');
+                
+                showResult('alternativeResults', '✅ Lorem Ipsum Plus working:', 'success');
+                showResult('alternativeResults', enhanced.substring(0, 200) + '...', 'info');
+            } catch (error) {
+                showResult('alternativeResults', `❌ Lorem Plus failed: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testQuotes() {
+            try {
+                const response = await fetch('https://api.quotable.io/random');
+                const quote = await response.json();
+                showResult('alternativeResults', '✅ Quote API working:', 'success');
+                showResult('alternativeResults', `"${quote.content}" - ${quote.author}`, 'info');
+            } catch (error) {
+                showResult('alternativeResults', `❌ Quote API failed: ${error.message}`, 'error');
+            }
+        }
+        
+        function testStoryTemplates() {
+            const prompt = document.getElementById('testPrompt').value;
+            const stories = [
+                `Once upon a time, in a land where ${prompt} was the source of all wonder, there lived a curious individual who would change everything...`,
+                `The mystery of ${prompt} had puzzled scholars for centuries until one brave soul decided to seek the truth...`,
+                `In the year 2045, ${prompt} became the key to unlocking humanity's greatest achievement...`
+            ];
+            
+            const story = stories[Math.floor(Math.random() * stories.length)];
+            showResult('alternativeResults', '✅ Story template generated:', 'success');
+            showResult('alternativeResults', story, 'info');
+        }
+        
+        function testMockAI() {
+            const prompt = document.getElementById('testPrompt').value;
+            const responses = [
+                `Based on extensive analysis, ${prompt} represents a significant breakthrough in modern understanding. The implications extend far beyond initial expectations, offering new perspectives on established paradigms.`,
+                `Research indicates that ${prompt} plays a crucial role in emerging technologies. The intersection of innovation and practical application creates unprecedented opportunities for advancement.`,
+                `From a technical standpoint, ${prompt} demonstrates remarkable potential for transformative change. The systematic approach to implementation ensures sustainable and scalable solutions.`
+            ];
+            
+            const response = responses[Math.floor(Math.random() * responses.length)];
+            showResult('alternativeResults', '✅ Mock AI response:', 'success');
+            showResult('alternativeResults', response, 'info');
+        }
+        
+        async function analyzeToken() {
+            clearResults('tokenResults');
+            showResult('tokenResults', '🔍 Analyzing your current token...', 'info');
+            
+            try {
+                const response = await fetch('https://huggingface.co/api/whoami-v2', {
+                    headers: { 'Authorization': `Bearer ${API_KEY}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('tokenResults', '✅ Token is valid for authentication', 'success');
+                    showResult('tokenResults', `🔑 Type: ${data.auth.accessToken.role}`, 'info');
+                    showResult('tokenResults', `📅 Created: ${new Date(data.auth.accessToken.createdAt).toLocaleDateString()}`, 'info');
+                    
+                    if (data.auth.accessToken.role === 'fineGrained') {
+                        showResult('tokenResults', '⚠️ Fine-grained permissions may be too restrictive for inference API', 'warning');
+                        showResult('tokenResults', '💡 Consider creating a token with broader "Read" permissions', 'info');
+                    }
+                } else {
+                    showResult('tokenResults', '❌ Token validation failed', 'error');
+                }
+            } catch (error) {
+                showResult('tokenResults', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+        
+        function suggestNewToken() {
+            showResult('tokenResults', '🆕 Creating a new token with broader permissions:', 'info');
+            showResult('tokenResults', '1. Go to https://huggingface.co/settings/tokens', 'info');
+            showResult('tokenResults', '2. Click "New token"', 'info');
+            showResult('tokenResults', '3. Choose "Read" permissions (not fine-grained)', 'info');
+            showResult('tokenResults', '4. Name it "text-generation-api"', 'info');
+            showResult('tokenResults', '5. Copy the new token immediately', 'info');
+            showResult('tokenResults', '💡 "Read" permissions usually work better for inference API', 'warning');
+            
+            window.open('https://huggingface.co/settings/tokens', '_blank');
+        }
+        
+        async function testWithoutToken() {
+            showResult('tokenResults', '🌐 Testing HF API without authentication...', 'info');
+            
+            try {
+                const response = await fetch('https://api-inference.huggingface.co/models/gpt2', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ inputs: 'Hello world' })
+                });
+                
+                if (response.ok) {
+                    showResult('tokenResults', '✅ Public access works (but with rate limits)', 'success');
+                } else if (response.status === 429) {
+                    showResult('tokenResults', '⚠️ Rate limited without API key (expected)', 'warning');
+                } else {
+                    showResult('tokenResults', `❌ Public access blocked: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                showResult('tokenResults', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+        
+        // Auto-run initial tests
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showResult('recommendations', '🔄 Running initial diagnostics...', 'info');
+                testFreeTextAPIs();
+                analyzeToken();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

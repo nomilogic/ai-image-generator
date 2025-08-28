@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Generation Fix Test</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        textarea, select, input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 12px 24px;
+            background: #007cba;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #005a87;
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #007cba;
+        }
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            border-left-color: #f44336;
+        }
+        .hidden {
+            display: none;
+        }
+        .debug {
+            background: #e3f2fd;
+            color: #1565c0;
+            font-family: monospace;
+            font-size: 12px;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background: #4caf50;
+            color: white;
+            border-radius: 6px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Text Generation Fix Test</h1>
+        <p>This page tests the fixed text generator to diagnose issues.</p>
+        
+        <div class="debug" id="debugInfo">
+            <strong>Debug Information:</strong><br>
+            Loading...
+        </div>
+        
+        <!-- Text Generation Form -->
+        <div id="textTab" class="tab-content">
+            <form id="textForm" class="prompt-form">
+                <div class="form-group">
+                    <label for="textPrompt">What do you want to generate?</label>
+                    <textarea 
+                        id="textPrompt" 
+                        name="textPrompt" 
+                        placeholder="Write a story about dragons..."
+                        required
+                        rows="3"
+                    >a magical forest adventure</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="textType">Content Type:</label>
+                    <select id="textType" name="textType">
+                        <option value="story">📚 Creative Story</option>
+                        <option value="article">📰 Article/Blog Post</option>
+                        <option value="email">📧 Email/Letter</option>
+                        <option value="code">💻 Code/Programming</option>
+                        <option value="poem">🎭 Poem/Poetry</option>
+                        <option value="summary">📝 Summary/Abstract</option>
+                        <option value="chat">💬 Conversational</option>
+                        <option value="custom">⚡ Custom/Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="textModel">AI Text Model:</label>
+                    <select id="textModel" name="textModel">
+                        <option value="microsoft/DialoGPT-medium">Microsoft DialoGPT (Conversational)</option>
+                        <option value="gpt2">GPT-2 (General Text)</option>
+                        <option value="distilgpt2">DistilGPT-2 (Fast & Light)</option>
+                        <option value="EleutherAI/gpt-neo-125M">GPT-Neo 125M (Fast)</option>
+                        <option value="Salesforce/codegen-350M-mono">CodeGen (Programming)</option>
+                        <option value="bigscience/bloom-560m">BLOOM 560M (Multilingual)</option>
+                        <option value="facebook/opt-350m">OPT 350M (General)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="maxLength">Max Length:</label>
+                    <select id="maxLength" name="maxLength">
+                        <option value="50">Short (50 words)</option>
+                        <option value="150" selected>Medium (150 words)</option>
+                        <option value="300">Long (300 words)</option>
+                        <option value="500">Extra Long (500 words)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="textApiKey">Hugging Face API Token (optional):</label>
+                    <input 
+                        type="password" 
+                        id="textApiKey" 
+                        name="textApiKey" 
+                        placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxxx"
+                    >
+                    <small>Leave empty to use demo mode</small>
+                </div>
+
+                <button type="submit" id="generateTextBtn" class="generate-btn">
+                    <span class="btn-text">Generate Text</span>
+                    <span class="btn-loading hidden">Generating...</span>
+                </button>
+            </form>
+
+            <div class="result-section">
+                <div id="textLoading" class="result hidden">
+                    <div>🔄 Generating your text... This may take 10-30 seconds</div>
+                </div>
+
+                <div id="textError" class="result error hidden"></div>
+
+                <div id="textResult" class="result hidden">
+                    <h3>Your Generated Text:</h3>
+                    <div class="text-container">
+                        <div id="generatedText" class="generated-text"></div>
+                        <div class="text-actions" style="margin-top: 15px;">
+                            <button id="copyTextBtn" class="action-btn" style="margin-right: 10px;">Copy Text</button>
+                            <button id="downloadTextBtn" class="action-btn" style="margin-right: 10px;">Download as .txt</button>
+                            <button id="regenerateBtn" class="action-btn">Regenerate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="debug" style="margin-top: 30px;">
+            <strong>Instructions:</strong><br>
+            1. Fill in the form above<br>
+            2. Click "Generate Text"<br>
+            3. Check console (F12) for detailed debug info<br>
+            4. Report any issues with console output
+        </div>
+    </div>
+    
+    <script>
+        // Update debug info
+        function updateDebugInfo() {
+            const debugDiv = document.getElementById('debugInfo');
+            const info = {
+                'DOM Ready': document.readyState,
+                'Text Form': !!document.getElementById('textForm'),
+                'Text Prompt': !!document.getElementById('textPrompt'),
+                'Generate Button': !!document.getElementById('generateTextBtn'),
+                'Result Div': !!document.getElementById('textResult'),
+                'Generated Text Div': !!document.getElementById('generatedText'),
+                'User Agent': navigator.userAgent.includes('Chrome') ? 'Chrome' : navigator.userAgent.includes('Firefox') ? 'Firefox' : 'Other',
+                'Local Storage': typeof Storage !== "undefined",
+                'Console Available': typeof console !== "undefined"
+            };
+            
+            debugDiv.innerHTML = '<strong>Debug Information:</strong><br>' + 
+                Object.entries(info).map(([key, value]) => `${key}: ${value}`).join('<br>');
+        }
+        
+        // Update debug info initially and when DOM changes
+        updateDebugInfo();
+        setTimeout(updateDebugInfo, 1000);
+        
+        console.log('🧪 Test page loaded, checking environment...');
+        console.log('Available elements:', {
+            textForm: !!document.getElementById('textForm'),
+            textPrompt: !!document.getElementById('textPrompt'),
+            generateTextBtn: !!document.getElementById('generateTextBtn'),
+            textResult: !!document.getElementById('textResult'),
+            generatedText: !!document.getElementById('generatedText')
+        });
+    </script>
+    
+    <!-- Load the fixed text generator -->
+    <script src="text-generation-fix.js"></script>
+</body>
+</html>

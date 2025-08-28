@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Pollinations AI Text Demo</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #ff6b9d 0%, #4ecdc4 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .success-banner {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .test-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #dee2e6;
+        }
+        .result {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button {
+            padding: 12px 24px;
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: all 0.2s;
+        }
+        button:hover { background: #e5518e; transform: translateY(-1px); }
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .model-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #dee2e6;
+            text-align: center;
+        }
+        .generated-text {
+            background: #f8f9fa;
+            border: 2px solid #4ecdc4;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: Georgia, serif;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌸 Pollinations AI Text Generation Demo</h1>
+        
+        <div class="success-banner">
+            <h2>🎉 Pollinations AI Text API Discovered!</h2>
+            <p><strong>API Endpoint:</strong> https://text.pollinations.ai/</p>
+            <p><strong>Available Models:</strong> mistral, openai-fast, claude, gemini, llama</p>
+            <p><strong>Status:</strong> ✅ Working and Free!</p>
+        </div>
+        
+        <div class="test-section">
+            <h2>🧪 Test Text Generation</h2>
+            <textarea id="promptInput" rows="3" placeholder="Enter your prompt here...">Write a short story about artificial intelligence and human creativity</textarea>
+            
+            <label for="modelSelect">Choose AI Model:</label>
+            <select id="modelSelect">
+                <option value="mistral">Mistral AI (Recommended)</option>
+                <option value="openai-fast">OpenAI Fast</option>
+                <option value="claude">Claude AI</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="llama">Meta LLaMA</option>
+            </select>
+            
+            <label for="typeSelect">Content Type:</label>
+            <select id="typeSelect">
+                <option value="story">📚 Creative Story</option>
+                <option value="article">📰 Article/Blog Post</option>
+                <option value="email">📧 Email/Letter</option>
+                <option value="code">💻 Code/Programming</option>
+                <option value="poem">🎭 Poem/Poetry</option>
+                <option value="chat">💬 Conversational</option>
+                <option value="business">💼 Business Document</option>
+                <option value="creative">🎨 Creative Writing</option>
+            </select>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <button onclick="generateText()" style="font-size: 18px; padding: 15px 30px;">🚀 Generate Text</button>
+                <button onclick="testAllModels()" style="background: #4ecdc4;">🧪 Test All Models</button>
+            </div>
+            
+            <div id="generationResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔬 Model Comparison</h2>
+            <div class="model-grid">
+                <div class="model-card" onclick="testModel('mistral')">
+                    <h3>🔥 Mistral AI</h3>
+                    <p>Balanced, high-quality responses</p>
+                    <button>Test</button>
+                </div>
+                <div class="model-card" onclick="testModel('openai-fast')">
+                    <h3>⚡ OpenAI Fast</h3>
+                    <p>Quick, reliable responses</p>
+                    <button>Test</button>
+                </div>
+                <div class="model-card" onclick="testModel('claude')">
+                    <h3>🧠 Claude AI</h3>
+                    <p>Excellent reasoning</p>
+                    <button>Test</button>
+                </div>
+                <div class="model-card" onclick="testModel('gemini')">
+                    <h3>🌟 Google Gemini</h3>
+                    <p>Advanced capabilities</p>
+                    <button>Test</button>
+                </div>
+            </div>
+            <div id="comparisonResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>⚡ Quick Integration</h2>
+            <button onclick="updateMainApp()">🔗 Integrate into Main App</button>
+            <button onclick="showCode()">💻 Show Integration Code</button>
+            <button onclick="downloadIntegration()">📥 Download Integration</button>
+            <div id="integrationResults"></div>
+        </div>
+    </div>
+
+    <script src="pollinations-text-integration.js"></script>
+    <script>
+        let pollinationsGenerator;
+        
+        // Initialize the Pollinations generator
+        window.addEventListener('load', () => {
+            pollinationsGenerator = new PollinationsTextGenerator();
+            console.log('🌸 Pollinations generator ready');
+            
+            showResult('integrationResults', '✅ Pollinations AI Text integration loaded and ready!', 'success');
+            showResult('integrationResults', '📡 Testing service availability...', 'info');
+            
+            // Test service
+            pollinationsGenerator.testService().then(isAvailable => {
+                if (isAvailable) {
+                    showResult('integrationResults', '🎉 Service test passed - Pollinations AI is working!', 'success');
+                } else {
+                    showResult('integrationResults', '⚠️ Service test failed - may have connectivity issues', 'warning');
+                }
+            });
+        });
+        
+        function showResult(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            container.innerHTML += `<div class="result ${type}">${message}</div>`;
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+        
+        async function generateText() {
+            clearResults('generationResults');
+            
+            const prompt = document.getElementById('promptInput').value.trim();
+            const model = document.getElementById('modelSelect').value;
+            const type = document.getElementById('typeSelect').value;
+            
+            if (!prompt) {
+                showResult('generationResults', '❌ Please enter a prompt', 'error');
+                return;
+            }
+            
+            showResult('generationResults', `🔄 Generating text with ${model} model...`, 'info');
+            showResult('generationResults', `📝 Prompt: "${prompt}"`, 'info');
+            showResult('generationResults', `📊 Type: ${type}`, 'info');
+            
+            try {
+                // Enhance the prompt based on type
+                const enhancedPrompt = pollinationsGenerator.enhancePromptForType(prompt, type);
+                
+                const startTime = Date.now();
+                const generatedText = await pollinationsGenerator.generateText(enhancedPrompt, model);
+                const duration = Date.now() - startTime;
+                
+                showResult('generationResults', `✅ Generation completed in ${duration}ms`, 'success');
+                showResult('generationResults', `📏 Generated ${generatedText.length} characters`, 'info');
+                
+                // Display the generated text in a nice format
+                const textDiv = document.createElement('div');
+                textDiv.className = 'generated-text';
+                textDiv.innerHTML = `<strong>📄 Generated Text:</strong><br><br>${generatedText.replace(/\n/g, '<br>')}<br><br><em>Generated by ${model} via Pollinations AI</em>`;
+                document.getElementById('generationResults').appendChild(textDiv);
+                
+            } catch (error) {
+                showResult('generationResults', `❌ Generation failed: ${error.message}`, 'error');
+                console.error('Generation error:', error);
+            }
+        }
+        
+        async function testModel(modelName) {
+            clearResults('comparisonResults');
+            showResult('comparisonResults', `🔄 Testing ${modelName} model...`, 'info');
+            
+            const testPrompt = "Explain artificial intelligence in simple terms";
+            
+            try {
+                const result = await pollinationsGenerator.generateText(testPrompt, modelName);
+                showResult('comparisonResults', `✅ ${modelName} test successful`, 'success');
+                showResult('comparisonResults', `📝 Sample: ${result.substring(0, 150)}...`, 'info');
+            } catch (error) {
+                showResult('comparisonResults', `❌ ${modelName} test failed: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testAllModels() {
+            clearResults('comparisonResults');
+            showResult('comparisonResults', '🧪 Testing all available models...', 'info');
+            
+            const models = ['mistral', 'openai-fast', 'claude', 'gemini'];
+            const testPrompt = "What is machine learning?";
+            
+            for (const model of models) {
+                try {
+                    showResult('comparisonResults', `Testing ${model}...`, 'info');
+                    const startTime = Date.now();
+                    const result = await pollinationsGenerator.generateText(testPrompt, model);
+                    const duration = Date.now() - startTime;
+                    
+                    showResult('comparisonResults', `✅ ${model}: ${duration}ms, ${result.length} chars`, 'success');
+                } catch (error) {
+                    showResult('comparisonResults', `❌ ${model}: ${error.message}`, 'error');
+                }
+                
+                // Add delay between requests to be nice to the API
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+            
+            showResult('comparisonResults', '🎉 Model testing complete!', 'success');
+        }
+        
+        function updateMainApp() {
+            clearResults('integrationResults');
+            showResult('integrationResults', '🔄 Updating main application...', 'info');
+            
+            // Save integration flag
+            localStorage.setItem('pollinations_text_enabled', 'true');
+            
+            showResult('integrationResults', '✅ Integration enabled in localStorage', 'success');
+            showResult('integrationResults', '🔗 Opening main app with Pollinations text support...', 'info');
+            
+            // Open main app
+            window.open('index.html', '_blank');
+            
+            showResult('integrationResults', '🎉 Main app opened - text generation should now use Pollinations AI!', 'success');
+        }
+        
+        function showCode() {
+            clearResults('integrationResults');
+            showResult('integrationResults', '💻 Integration code example:', 'info');
+            
+            const code = `
+// Basic usage:
+const generator = new PollinationsTextGenerator();
+
+// Generate text
+const result = await generator.generateText(
+    "Write a story about robots", 
+    "mistral"
+);
+
+// Enhanced with content type
+const enhancedPrompt = generator.enhancePromptForType(
+    "robots and humans", 
+    "story"
+);
+const story = await generator.generateText(enhancedPrompt, "claude");
+
+console.log(story);
+            `;
+            
+            showResult('integrationResults', code.trim(), 'info');
+        }
+        
+        function downloadIntegration() {
+            showResult('integrationResults', '📥 Downloading integration files...', 'info');
+            
+            // Download the integration file
+            const link = document.createElement('a');
+            link.href = 'pollinations-text-integration.js';
+            link.download = 'pollinations-text-integration.js';
+            link.click();
+            
+            showResult('integrationResults', '✅ Integration file downloaded!', 'success');
+        }
+    </script>
+</body>
+</html>

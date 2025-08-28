@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Generation Test</title>
+</head>
+<body>
+    <h1>Text Generation Test</h1>
+    <form id="testForm">
+        <textarea id="testPrompt" placeholder="Enter test prompt">a story about a dragon</textarea>
+        <button type="submit">Test Generate</button>
+    </form>
+    <div id="testResult"></div>
+    
+    <script>
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const prompt = document.getElementById('testPrompt').value.trim();
+            
+            const demoText = `Once upon a time, there was a fascinating tale about ${prompt}. This story would unfold with incredible adventures and meaningful characters, creating a narrative that captivates readers from beginning to end. The journey would take unexpected turns, leading to a satisfying conclusion that leaves lasting impressions.
+
+---
+*This is a demo response. Add your Hugging Face API key for real AI text generation.*`;
+
+            document.getElementById('testResult').innerHTML = demoText.replace(/\n/g, '<br>');
+            console.log('Text generated:', demoText);
+        });
+    </script>
+</body>
+</html>

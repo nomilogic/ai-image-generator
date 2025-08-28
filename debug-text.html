@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Text Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 600px; }
+        .form-group { margin: 15px 0; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        textarea, select, input { width: 100%; padding: 10px; margin-bottom: 10px; }
+        button { padding: 15px 30px; background: #007cba; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .result { margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 5px; }
+        .error { background: #ffebee; color: #c62828; }
+        .hidden { display: none; }
+        .debug { background: #e3f2fd; color: #1565c0; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Debug Text Generator</h1>
+        
+        <div class="debug">
+            <h3>Debug Info:</h3>
+            <div id="debugInfo">Loading...</div>
+        </div>
+
+        <form id="textForm">
+            <div class="form-group">
+                <label for="textPrompt">What do you want to generate?</label>
+                <textarea id="textPrompt" placeholder="Write a story about a brave knight...">a story about dragons</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="textType">Content Type:</label>
+                <select id="textType">
+                    <option value="story">📚 Creative Story</option>
+                    <option value="article">📰 Article/Blog Post</option>
+                    <option value="email">📧 Email/Letter</option>
+                    <option value="code">💻 Code/Programming</option>
+                    <option value="poem">🎭 Poem/Poetry</option>
+                    <option value="summary">📝 Summary/Abstract</option>
+                    <option value="chat">💬 Conversational</option>
+                    <option value="custom">⚡ Custom/Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="maxLength">Max Length:</label>
+                <select id="maxLength">
+                    <option value="50">Short (50 words)</option>
+                    <option value="150" selected>Medium (150 words)</option>
+                    <option value="300">Long (300 words)</option>
+                    <option value="500">Extra Long (500 words)</option>
+                </select>
+            </div>
+
+            <button type="submit" id="generateTextBtn">
+                <span class="btn-text">Generate Text</span>
+                <span class="btn-loading hidden">Generating...</span>
+            </button>
+        </form>
+
+        <div id="textLoading" class="result hidden">
+            <div>🔄 Generating your text... This may take 10-30 seconds</div>
+        </div>
+
+        <div id="textError" class="result error hidden"></div>
+
+        <div id="textResult" class="result hidden">
+            <h3>Your Generated Text:</h3>
+            <div id="generatedText"></div>
+        </div>
+    </div>
+
+    <script>
+        // Debug information
+        document.getElementById('debugInfo').innerHTML = `
+            DOM Ready: ${document.readyState}<br>
+            Text Form: ${!!document.getElementById('textForm')}<br>
+            Text Prompt: ${!!document.getElementById('textPrompt')}<br>
+            Generate Button: ${!!document.getElementById('generateTextBtn')}<br>
+            Result Div: ${!!document.getElementById('textResult')}<br>
+            Generated Text Div: ${!!document.getElementById('generatedText')}
+        `;
+
+        // Text Generator Debug Class
+        class DebugTextGenerator {
+            constructor() {
+                console.log('DebugTextGenerator constructor called');
+                this.initializeElements();
+                this.setupEventListeners();
+            }
+
+            initializeElements() {
+                this.textForm = document.getElementById('textForm');
+                this.textPromptInput = document.getElementById('textPrompt');
+                this.textTypeSelect = document.getElementById('textType');
+                this.maxLengthSelect = document.getElementById('maxLength');
+                this.generateTextBtn = document.getElementById('generateTextBtn');
+                this.textLoadingDiv = document.getElementById('textLoading');
+                this.textErrorDiv = document.getElementById('textError');
+                this.textResultDiv = document.getElementById('textResult');
+                this.generatedTextDiv = document.getElementById('generatedText');
+                
+                console.log('Debug elements initialized:', {
+                    textForm: !!this.textForm,
+                    textPromptInput: !!this.textPromptInput,
+                    generateTextBtn: !!this.generateTextBtn,
+                    textResultDiv: !!this.textResultDiv,
+                    generatedTextDiv: !!this.generatedTextDiv
+                });
+            }
+
+            setupEventListeners() {
+                if (this.textForm) {
+                    this.textForm.addEventListener('submit', (e) => this.handleTextSubmit(e));
+                    console.log('Text form event listener attached');
+                } else {
+                    console.error('Text form not found!');
+                }
+            }
+
+            async handleTextSubmit(e) {
+                e.preventDefault();
+                console.log('Debug text form submitted!');
+                
+                const prompt = this.textPromptInput.value.trim();
+                const textType = this.textTypeSelect.value;
+                const maxLength = parseInt(this.maxLengthSelect.value);
+
+                console.log('Debug generation params:', { prompt, textType, maxLength });
+
+                if (!prompt) {
+                    this.showTextError('Please enter a description for your text.');
+                    return;
+                }
+
+                await this.generateText(prompt, textType, maxLength);
+            }
+
+            async generateText(prompt, textType, maxLength) {
+                console.log('Debug: Starting text generation...');
+                this.setTextLoadingState(true);
+                this.hideTextError();
+                this.hideTextResult();
+
+                try {
+                    console.log('Debug: Generating demo text...');
+                    const generatedText = this.generateDemoText(prompt, textType, maxLength);
+                    console.log('Debug: Generated text:', generatedText);
+                    this.showTextResult(generatedText);
+                } catch (error) {
+                    console.error('Debug: Error generating text:', error);
+                    this.showTextError(error.message || 'An error occurred while generating text.');
+                } finally {
+                    this.setTextLoadingState(false);
+                }
+            }
+
+            generateDemoText(prompt, textType, maxLength) {
+                const demoResponses = {
+                    'story': `Once upon a time, there was a fascinating tale about ${prompt}. This story would unfold with incredible adventures and meaningful characters, creating a narrative that captivates readers from beginning to end.`,
+                    'article': `# Understanding ${prompt}\n\nIn today's world, ${prompt} has become increasingly important. This comprehensive guide explores the key aspects and considerations surrounding this topic.`,
+                    'email': `Subject: Regarding ${prompt}\n\nDear Recipient,\n\nI hope this email finds you well. I am writing to discuss ${prompt} and would like to share some important information with you.\n\nBest regards,\n[Your Name]`,
+                    'code': `// Code example for: ${prompt}\nfunction example() {\n    // Implementation for ${prompt}\n    console.log('This is a demo code example');\n    return 'Generated code would appear here';\n}\n\n// Usage:\nexample();`,
+                    'poem': `A poem about ${prompt}:\n\nIn words that dance and meanings flow,\nA tale of ${prompt} begins to grow.\nWith rhythm, rhyme, and heartfelt grace,\nThis poem finds its rightful place.`,
+                    'summary': `Summary of ${prompt}:\n\nThis overview provides key insights into ${prompt}, highlighting the most important points and essential information.`,
+                    'chat': `That's an interesting question about ${prompt}! I'd be happy to discuss this with you. There are many aspects to consider.`,
+                    'custom': `Here's a response about ${prompt}: This generated content demonstrates the text generation capabilities.`
+                };
+                
+                let response = demoResponses[textType] || demoResponses['custom'];
+                
+                if (response.length > maxLength * 5) {
+                    response = response.substring(0, maxLength * 5) + '...';
+                }
+                
+                return response + '\n\n---\n*This is a demo response for debugging purposes.*';
+            }
+
+            setTextLoadingState(loading) {
+                console.log('Debug: Setting loading state:', loading);
+                
+                if (!this.generateTextBtn) {
+                    console.error('Debug: Generate button not found!');
+                    return;
+                }
+                
+                const btnText = this.generateTextBtn.querySelector('.btn-text');
+                const btnLoading = this.generateTextBtn.querySelector('.btn-loading');
+                
+                if (loading) {
+                    this.generateTextBtn.disabled = true;
+                    if (btnText) btnText.classList.add('hidden');
+                    if (btnLoading) btnLoading.classList.remove('hidden');
+                    if (this.textLoadingDiv) this.textLoadingDiv.classList.remove('hidden');
+                } else {
+                    this.generateTextBtn.disabled = false;
+                    if (btnText) btnText.classList.remove('hidden');
+                    if (btnLoading) btnLoading.classList.add('hidden');
+                    if (this.textLoadingDiv) this.textLoadingDiv.classList.add('hidden');
+                }
+            }
+
+            showTextError(message) {
+                console.log('Debug: Showing error:', message);
+                if (this.textErrorDiv) {
+                    this.textErrorDiv.textContent = message;
+                    this.textErrorDiv.classList.remove('hidden');
+                } else {
+                    console.error('Debug: Error div not found!');
+                }
+            }
+
+            hideTextError() {
+                if (this.textErrorDiv) {
+                    this.textErrorDiv.classList.add('hidden');
+                }
+            }
+
+            showTextResult(text) {
+                console.log('Debug: Showing result:', text);
+                if (this.generatedTextDiv && this.textResultDiv) {
+                    const formattedText = text.replace(/\n/g, '<br>');
+                    this.generatedTextDiv.innerHTML = formattedText;
+                    this.textResultDiv.classList.remove('hidden');
+                } else {
+                    console.error('Debug: Result divs not found!');
+                }
+            }
+
+            hideTextResult() {
+                if (this.textResultDiv) {
+                    this.textResultDiv.classList.add('hidden');
+                }
+            }
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM loaded, initializing debug text generator...');
+            new DebugTextGenerator();
+        });
+
+        // Also try immediate initialization in case DOM is already loaded
+        if (document.readyState === 'loading') {
+            console.log('DOM is loading, waiting for DOMContentLoaded...');
+        } else {
+            console.log('DOM already loaded, initializing immediately...');
+            new DebugTextGenerator();
+        }
+    </script>
+</body>
+</html>

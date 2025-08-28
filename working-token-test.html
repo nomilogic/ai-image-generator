@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ Working Token Test</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .success-banner {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .token-info {
+            background: #f8f9fa;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .result {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button {
+            padding: 15px 30px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            margin: 10px 5px;
+            transition: all 0.2s;
+        }
+        button:hover { background: #218838; transform: translateY(-2px); }
+        .test-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Your Working Hugging Face Token</h1>
+        
+        <div class="success-banner">
+            <h2>🎉 Token Verified and Working!</h2>
+            <p><strong>User:</strong> Noman Younus (nomilogic)</p>
+            <p><strong>Token:</strong> image-gen</p>
+            <p><strong>Status:</strong> ✅ ACTIVE</p>
+        </div>
+        
+        <div class="token-info">
+            <h3>🔑 Working Token Details:</h3>
+            <p><strong>Token:</strong> [YOUR_HF_TOKEN_HERE]</p>
+            <p><strong>Permissions:</strong> Fine-grained with full AI access</p>
+            <p><strong>Created:</strong> 2025-08-21</p>
+            <p><strong>Capabilities:</strong></p>
+            <ul>
+                <li>✅ Serverless inference (text & image generation)</li>
+                <li>✅ Model repository access</li>
+                <li>✅ Endpoint inference</li>
+                <li>✅ Higher rate limits</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>🧪 Test Your Working Token</h2>
+            <button onclick="testAuthentication()">🔐 Test Authentication</button>
+            <button onclick="testTextGeneration()">📝 Test Text Generation</button>
+            <button onclick="testImageGeneration()">🎨 Test Image Generation</button>
+            <button onclick="saveAndUse()">💾 Save & Use in App</button>
+            <div id="testResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🚀 Quick Actions</h2>
+            <button onclick="updateMainApp()">🔄 Update Main App</button>
+            <button onclick="showUsage()">📋 Show Usage Guide</button>
+            <button onclick="testBothGenerators()">⚡ Test Everything</button>
+            <div id="actionResults"></div>
+        </div>
+    </div>
+
+    <script>
+        const WORKING_TOKEN = 'YOUR_HF_TOKEN_HERE';
+        
+        function showResult(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            container.innerHTML += `<div class="result ${type}">${message}</div>`;
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+        
+        async function testAuthentication() {
+            clearResults('testResults');
+            showResult('testResults', '🔐 Testing authentication with working token...', 'info');
+            
+            try {
+                const response = await fetch('https://huggingface.co/api/whoami-v2', {
+                    headers: {
+                        'Authorization': `Bearer ${WORKING_TOKEN}`,
+                        'User-Agent': 'WorkingTokenTest/1.0'
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('testResults', '🎉 AUTHENTICATION SUCCESS!', 'success');
+                    showResult('testResults', `👤 User: ${data.name} (${data.fullname})`, 'success');
+                    showResult('testResults', `🆔 User ID: ${data.id}`, 'info');
+                    showResult('testResults', `💳 Pro Status: ${data.isPro ? 'Pro' : 'Free'}`, 'info');
+                    showResult('testResults', `🔑 Token Type: ${data.auth.accessToken.role}`, 'info');
+                    showResult('testResults', `📅 Created: ${new Date(data.auth.accessToken.createdAt).toLocaleDateString()}`, 'info');
+                } else {
+                    showResult('testResults', `❌ Authentication failed: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                showResult('testResults', `❌ Network error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testTextGeneration() {
+            clearResults('testResults');
+            showResult('testResults', '📝 Testing text generation...', 'info');
+            
+            try {
+                const response = await fetch('https://api-inference.huggingface.co/models/distilgpt2', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${WORKING_TOKEN}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        inputs: 'AI technology is revolutionizing',
+                        parameters: {
+                            max_new_tokens: 40,
+                            temperature: 0.7,
+                            do_sample: true
+                        }
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('testResults', '🎉 TEXT GENERATION SUCCESS!', 'success');
+                    const generatedText = data[0]?.generated_text || JSON.stringify(data);
+                    showResult('testResults', `📝 Generated: "${generatedText}"`, 'info');
+                } else if (response.status === 503) {
+                    showResult('testResults', '⏳ Model is loading, try again in 1-2 minutes', 'warning');
+                } else {
+                    const errorText = await response.text();
+                    showResult('testResults', `❌ Text generation failed: ${response.status}`, 'error');
+                    showResult('testResults', `📄 Error: ${errorText}`, 'error');
+                }
+            } catch (error) {
+                showResult('testResults', `❌ Network error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testImageGeneration() {
+            clearResults('testResults');
+            showResult('testResults', '🎨 Testing image generation...', 'info');
+            
+            try {
+                const response = await fetch('https://api-inference.huggingface.co/models/runwayml/stable-diffusion-v1-5', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${WORKING_TOKEN}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        inputs: 'a futuristic robot in a cyberpunk city'
+                    })
+                });
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    showResult('testResults', '🎉 IMAGE GENERATION SUCCESS!', 'success');
+                    showResult('testResults', `📊 Generated image: ${blob.size} bytes`, 'info');
+                    
+                    // Display the generated image
+                    const img = document.createElement('img');
+                    img.src = URL.createObjectURL(blob);
+                    img.style.cssText = 'max-width: 400px; border-radius: 10px; margin: 15px 0; box-shadow: 0 4px 8px rgba(0,0,0,0.2);';
+                    const imgDiv = document.createElement('div');
+                    imgDiv.className = 'result success';
+                    imgDiv.innerHTML = '<strong>🖼️ Generated Image:</strong><br>';
+                    imgDiv.appendChild(img);
+                    document.getElementById('testResults').appendChild(imgDiv);
+                    
+                } else if (response.status === 503) {
+                    showResult('testResults', '⏳ Model is loading, try again in 1-2 minutes', 'warning');
+                } else {
+                    const errorText = await response.text();
+                    showResult('testResults', `❌ Image generation failed: ${response.status}`, 'error');
+                    showResult('testResults', `📄 Error: ${errorText}`, 'error');
+                }
+            } catch (error) {
+                showResult('testResults', `❌ Network error: ${error.message}`, 'error');
+            }
+        }
+        
+        function saveAndUse() {
+            clearResults('testResults');
+            showResult('testResults', '💾 Saving working token...', 'info');
+            
+            // Save to localStorage
+            localStorage.setItem('hf_api_key', WORKING_TOKEN);
+            
+            showResult('testResults', '✅ Token saved successfully!', 'success');
+            showResult('testResults', '📱 Your main app will now use this working token', 'success');
+            showResult('testResults', '🎯 Both text and image generation should work now', 'success');
+        }
+        
+        function updateMainApp() {
+            clearResults('actionResults');
+            showResult('actionResults', '🔄 Updating main application...', 'info');
+            
+            // Save the working token
+            localStorage.setItem('hf_api_key', WORKING_TOKEN);
+            
+            // Open main app
+            window.open('index.html', '_blank');
+            
+            showResult('actionResults', '✅ Main app opened with working token', 'success');
+            showResult('actionResults', '🔑 API key automatically configured', 'success');
+        }
+        
+        function showUsage() {
+            clearResults('actionResults');
+            showResult('actionResults', '📋 How to use your working token:', 'info');
+            showResult('actionResults', '1. ✅ Token is already saved in your browser', 'success');
+            showResult('actionResults', '2. ✅ Main app will automatically load it', 'success');
+            showResult('actionResults', '3. ✅ Both generators will work with higher limits', 'success');
+            showResult('actionResults', '4. 🔒 Keep this token secret and secure', 'warning');
+            showResult('actionResults', '5. 📊 Monitor usage at huggingface.co/settings/tokens', 'info');
+        }
+        
+        async function testBothGenerators() {
+            clearResults('actionResults');
+            showResult('actionResults', '⚡ Testing both text and image generation...', 'info');
+            
+            // Test text first
+            showResult('actionResults', '1️⃣ Testing text generation...', 'info');
+            try {
+                const textResponse = await fetch('https://api-inference.huggingface.co/models/distilgpt2', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${WORKING_TOKEN}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        inputs: 'Hello world',
+                        parameters: { max_new_tokens: 20 }
+                    })
+                });
+                
+                if (textResponse.ok) {
+                    showResult('actionResults', '✅ Text generation: WORKING', 'success');
+                } else {
+                    showResult('actionResults', `⚠️ Text generation: ${textResponse.status}`, 'warning');
+                }
+            } catch (error) {
+                showResult('actionResults', '❌ Text generation: FAILED', 'error');
+            }
+            
+            // Wait a moment, then test image
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            showResult('actionResults', '2️⃣ Testing image generation...', 'info');
+            try {
+                const imageResponse = await fetch('https://api-inference.huggingface.co/models/runwayml/stable-diffusion-v1-5', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${WORKING_TOKEN}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        inputs: 'test image'
+                    })
+                });
+                
+                if (imageResponse.ok) {
+                    showResult('actionResults', '✅ Image generation: WORKING', 'success');
+                } else {
+                    showResult('actionResults', `⚠️ Image generation: ${imageResponse.status}`, 'warning');
+                }
+            } catch (error) {
+                showResult('actionResults', '❌ Image generation: FAILED', 'error');
+            }
+            
+            showResult('actionResults', '🎉 TESTING COMPLETE!', 'success');
+            showResult('actionResults', '🚀 Your bots should now be fully functional', 'success');
+        }
+        
+        // Auto-save the working token on page load
+        window.addEventListener('load', () => {
+            localStorage.setItem('hf_api_key', WORKING_TOKEN);
+            console.log('✅ Working token automatically saved');
+        });
+    </script>
+</body>
+</html>

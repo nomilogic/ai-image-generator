@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Image Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Free AI Content Generator</h1>
+            <p>Generate amazing images AND text content using artificial intelligence - completely free!</p>
+        </header>
+
+        <main>
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button type="button" class="tab-btn active" data-tab="image">🎨 Image Generator</button>
+                <button type="button" class="tab-btn" data-tab="text">✍️ Text Generator</button>
+            </div>
+
+            <!-- Image Generator Tab -->
+            <div id="imageTab" class="tab-content active">
+            <form id="imageForm" class="prompt-form">
+                <div class="form-group">
+                    <label for="prompt">Describe your image:</label>
+                    <textarea 
+                        id="prompt" 
+                        name="prompt" 
+                        placeholder="A beautiful sunset over mountains, digital art style..."
+                        required
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="model">AI Model:</label>
+                    <select id="model" name="model">
+                        <option value="stabilityai/stable-diffusion-xl-base-1.0">Stable Diffusion XL</option>
+                        <option value="runwayml/stable-diffusion-v1-5">Stable Diffusion 1.5</option>
+                        <option value="CompVis/stable-diffusion-v1-4">Stable Diffusion 1.4</option>
+                        <option value="dreamlike-art/dreamlike-diffusion-1.0">Dreamlike Diffusion</option>
+                        <option value="prompthero/openjourney">OpenJourney</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="apiKey">Hugging Face API Token (optional - get free at huggingface.co):</label>
+                    <input 
+                        type="password" 
+                        id="apiKey" 
+                        name="apiKey" 
+                        placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxxx"
+                    >
+                    <small>Without API key, you may experience rate limits. Get free token at <a href="https://huggingface.co/settings/tokens" target="_blank">huggingface.co</a></small>
+                </div>
+
+                <button type="submit" id="generateBtn" class="generate-btn">
+                    <span class="btn-text">Generate Image</span>
+                    <span class="btn-loading hidden">Generating...</span>
+                </button>
+            </form>
+
+            <div class="result-section">
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Creating your image... This may take 30-60 seconds</p>
+                </div>
+
+                <div id="error" class="error hidden"></div>
+
+                <div id="result" class="result hidden">
+                    <h3>Your Generated Image:</h3>
+                    <div class="image-container">
+                        <img id="generatedImage" src="" alt="Generated image">
+                        <div class="image-actions">
+                            <button id="downloadBtn" class="action-btn">Download</button>
+                            <button id="shareBtn" class="action-btn">Share URL</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <!-- Text Generator Tab -->
+            <div id="textTab" class="tab-content hidden">
+            <form id="textForm" class="prompt-form">
+                <div class="form-group">
+                    <label for="textPrompt">What do you want to generate?</label>
+                    <textarea 
+                        id="textPrompt" 
+                        name="textPrompt" 
+                        placeholder="Write a story about a brave knight, or create a marketing email, or generate code..."
+                        required
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="textType">Content Type:</label>
+                    <select id="textType" name="textType">
+                        <option value="story">📚 Creative Story</option>
+                        <option value="article">📰 Article/Blog Post</option>
+                        <option value="email">📧 Email/Letter</option>
+                        <option value="code">💻 Code/Programming</option>
+                        <option value="poem">🎭 Poem/Poetry</option>
+                        <option value="summary">📝 Summary/Abstract</option>
+                        <option value="chat">💬 Conversational</option>
+                        <option value="custom">⚡ Custom/Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="textModel">AI Text Model:</label>
+                    <select id="textModel" name="textModel">
+                        <option value="mistral">✨ Mistral Small 3 (Recommended)</option>
+                        <option value="openai">OpenAI GPT-4.1-nano</option>
+                        <option value="openai-large">OpenAI GPT-4.1 mini</option>
+                        <option value="openai-reasoning">OpenAI o4-mini (Reasoning)</option>
+                        <option value="gemini">🌟 Gemini 2.5 Flash</option>
+                        <option value="llama">Llama 3.3 70B</option>
+                        <option value="llamascout">Llama 4 Scout 17B</option>
+                        <option value="phi">Phi-4 Instruct (Multi-modal)</option>
+                        <option value="qwen-coder">💻 Qwen 2.5 Coder (Code)</option>
+                        <option value="deepseek-reasoning">DeepSeek-R1 Reasoning</option>
+                        <option value="rtist">🎨 Rtist (Creative Writing)</option>
+                        <option value="searchgpt">🔍 SearchGPT (Search-Augmented)</option>
+                        <option value="unity">Unity Mistral Large (Uncensored)</option>
+                        <option value="evil">😈 Evil (Uncensored)</option>
+                        <option value="midijourney">🎵 Midijourney (Music)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="maxLength">Max Length:</label>
+                    <select id="maxLength" name="maxLength">
+                        <option value="50">Short (50 words)</option>
+                        <option value="150" selected>Medium (150 words)</option>
+                        <option value="300">Long (300 words)</option>
+                        <option value="500">Extra Long (500 words)</option>
+                    </select>
+                </div>
+
+
+                <button type="submit" id="generateTextBtn" class="generate-btn">
+                    <span class="btn-text">Generate Text</span>
+                    <span class="btn-loading hidden">Generating...</span>
+                </button>
+            </form>
+
+            <div class="result-section">
+                <div id="textLoading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Generating your text... This may take 10-30 seconds</p>
+                </div>
+
+                <div id="textError" class="error hidden"></div>
+
+                <div id="textResult" class="result hidden">
+                    <h3>Your Generated Text:</h3>
+                    <div class="text-container">
+                        <div id="generatedText" class="generated-text"></div>
+                        <div class="text-actions">
+                            <button id="copyTextBtn" class="action-btn">Copy Text</button>
+                            <button id="downloadTextBtn" class="action-btn">Download as .txt</button>
+                            <button id="regenerateBtn" class="action-btn">Regenerate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="info-section">
+                <h3>How to use:</h3>
+                <ol>
+                    <li>Describe the image you want in detail</li>
+                    <li>Choose an AI model (Stable Diffusion recommended)</li>
+                    <li>Optionally add your free Hugging Face API token for faster generation</li>
+                    <li>Click "Generate Image" and wait for the magic!</li>
+                </ol>
+                
+                <div class="tips">
+                    <h4>Tips for better results:</h4>
+                    <ul>
+                        <li>Be specific with your descriptions</li>
+                        <li>Add style keywords like "digital art", "photorealistic", "oil painting"</li>
+                        <li>Mention lighting, colors, and mood</li>
+                        <li>Use negative prompts by saying "without..." or "no..."</li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

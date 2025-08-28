@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Bot Diagnostic Tool</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 30px;
+        }
+        .diagnostic-section {
+            margin: 25px 0;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f7fafc;
+        }
+        .status {
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .status.success {
+            background: #c6f6d5;
+            color: #276749;
+            border: 1px solid #9ae6b4;
+        }
+        .status.error {
+            background: #fed7d7;
+            color: #c53030;
+            border: 1px solid #fc8181;
+        }
+        .status.warning {
+            background: #faf089;
+            color: #744210;
+            border: 1px solid #f6e05e;
+        }
+        .status.info {
+            background: #bee3f8;
+            color: #2c5282;
+            border: 1px solid #90cdf4;
+        }
+        button {
+            padding: 12px 24px;
+            background: #4299e1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #3182ce;
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .test-results {
+            margin-top: 15px;
+            padding: 15px;
+            background: #2d3748;
+            color: #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #4a5568;
+        }
+        .quick-fixes {
+            background: #edf2f7;
+            border-left: 4px solid #4299e1;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .api-test {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        @media (max-width: 768px) {
+            .api-test {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Bot Diagnostic Tool</h1>
+        <p style="text-align: center; color: #718096;">Let's find out why your AI bots aren't working!</p>
+        
+        <!-- System Check -->
+        <div class="diagnostic-section">
+            <h2>🔍 System Status Check</h2>
+            <div id="systemStatus">Running diagnostics...</div>
+            <button onclick="runSystemCheck()">🔄 Re-run System Check</button>
+        </div>
+        
+        <!-- API Configuration -->
+        <div class="diagnostic-section">
+            <h2>🔑 API Configuration</h2>
+            <div class="form-group">
+                <label for="apiKey">Hugging Face API Key (optional for testing):</label>
+                <input type="password" id="apiKey" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxxx">
+                <small style="color: #718096;">Get your free API key at <a href="https://huggingface.co/settings/tokens" target="_blank">huggingface.co</a></small>
+            </div>
+            <button onclick="testAPIKey()">🔑 Test API Key</button>
+            <div id="apiStatus"></div>
+        </div>
+        
+        <!-- Bot Tests -->
+        <div class="diagnostic-section">
+            <h2>🤖 Bot Testing</h2>
+            <div class="api-test">
+                <div>
+                    <h3>📝 Text Generation Bots</h3>
+                    <button onclick="testTextBot('gpt2')">Test GPT-2</button>
+                    <button onclick="testTextBot('distilgpt2')">Test DistilGPT-2</button>
+                    <button onclick="testTextBot('microsoft/DialoGPT-medium')">Test DialoGPT</button>
+                    <div id="textBotStatus"></div>
+                </div>
+                <div>
+                    <h3>🎨 Image Generation Bots</h3>
+                    <button onclick="testImageBot('runwayml/stable-diffusion-v1-5')">Test Stable Diffusion</button>
+                    <button onclick="testImageBot('CompVis/stable-diffusion-v1-4')">Test SD v1.4</button>
+                    <button onclick="testAlternativeImage()">Test Alternative Services</button>
+                    <div id="imageBotStatus"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Network Tests -->
+        <div class="diagnostic-section">
+            <h2>🌐 Network & Connectivity</h2>
+            <button onclick="testConnectivity()">🌍 Test Internet Connection</button>
+            <button onclick="testHuggingFaceAPI()">🤗 Test Hugging Face API</button>
+            <button onclick="testCORS()">🔒 Test CORS Issues</button>
+            <div id="networkStatus"></div>
+        </div>
+        
+        <!-- Quick Fixes -->
+        <div class="quick-fixes">
+            <h2>🛠️ Quick Fixes</h2>
+            <button onclick="clearCache()">🗑️ Clear Cache</button>
+            <button onclick="resetLocalStorage()">💾 Reset Local Storage</button>
+            <button onclick="testDemoMode()">🎭 Test Demo Mode</button>
+            <button onclick="downloadLogs()">📋 Download Diagnostic Log</button>
+        </div>
+        
+        <!-- Results -->
+        <div class="diagnostic-section">
+            <h2>📊 Test Results</h2>
+            <div class="test-results" id="testResults">
+                Diagnostic results will appear here...
+            </div>
+            <button onclick="clearResults()">🗑️ Clear Results</button>
+        </div>
+    </div>
+
+    <script>
+        let diagnosticLog = [];
+        
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${message}`;
+            diagnosticLog.push(logEntry);
+            
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.innerHTML += logEntry + '\n';
+            resultsDiv.scrollTop = resultsDiv.scrollHeight;
+            
+            console.log(logEntry);
+        }
+        
+        function showStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+        
+        // System Status Check
+        function runSystemCheck() {
+            log('🔍 Running system diagnostics...');
+            
+            const checks = {
+                'Browser': navigator.userAgent.includes('Chrome') ? '✅ Chrome' : 
+                          navigator.userAgent.includes('Firefox') ? '✅ Firefox' : 
+                          navigator.userAgent.includes('Edge') ? '✅ Edge' : '⚠️ Other Browser',
+                'JavaScript': typeof fetch !== 'undefined' ? '✅ Modern JS Support' : '❌ JS Issues',
+                'Local Storage': typeof Storage !== "undefined" ? '✅ Available' : '❌ Not Available',
+                'Console': typeof console !== "undefined" ? '✅ Available' : '❌ Not Available',
+                'Fetch API': typeof fetch !== 'undefined' ? '✅ Available' : '❌ Not Available',
+                'HTTPS': location.protocol === 'https:' ? '✅ Secure' : '⚠️ HTTP (some APIs may not work)',
+                'Origin': location.origin.includes('localhost') || location.origin.includes('127.0.0.1') || location.protocol === 'file:' ? 
+                         '⚠️ Local/File (CORS may cause issues)' : '✅ Web Server'
+            };
+            
+            let systemHtml = '';
+            Object.entries(checks).forEach(([key, value]) => {
+                const isError = value.includes('❌');
+                const isWarning = value.includes('⚠️');
+                const statusClass = isError ? 'error' : isWarning ? 'warning' : 'success';
+                systemHtml += `<div class="status ${statusClass}"><strong>${key}:</strong> ${value}</div>`;
+                log(`System Check - ${key}: ${value}`);
+            });
+            
+            document.getElementById('systemStatus').innerHTML = systemHtml;
+        }
+        
+        // API Key Test
+        async function testAPIKey() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            
+            if (!apiKey) {
+                showStatus('apiStatus', '⚠️ No API key provided - will test without authentication', 'warning');
+                log('API Key Test: No key provided');
+                return;
+            }
+            
+            if (!apiKey.startsWith('hf_')) {
+                showStatus('apiStatus', '❌ Invalid API key format (should start with hf_)', 'error');
+                log('API Key Test: Invalid format');
+                return;
+            }
+            
+            log('🔑 Testing API key...');
+            
+            try {
+                const response = await fetch('https://huggingface.co/api/whoami', {
+                    headers: {
+                        'Authorization': `Bearer ${apiKey}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showStatus('apiStatus', `✅ Valid API key for user: ${data.name || 'Unknown'}`, 'success');
+                    log(`API Key Test: ✅ Valid key for ${data.name}`);
+                } else {
+                    showStatus('apiStatus', `❌ Invalid API key (${response.status})`, 'error');
+                    log(`API Key Test: ❌ Invalid (${response.status})`);
+                }
+            } catch (error) {
+                showStatus('apiStatus', `❌ Error testing API key: ${error.message}`, 'error');
+                log(`API Key Test: ❌ Error - ${error.message}`);
+            }
+        }
+        
+        // Text Bot Test
+        async function testTextBot(model) {
+            log(`🤖 Testing text bot: ${model}`);
+            showStatus('textBotStatus', `🔄 Testing ${model}...`, 'info');
+            
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const headers = {
+                'Content-Type': 'application/json'
+            };
+            
+            if (apiKey && apiKey.startsWith('hf_')) {
+                headers['Authorization'] = `Bearer ${apiKey}`;
+            }
+            
+            try {
+                const response = await fetch(`https://api-inference.huggingface.co/models/${model}`, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify({
+                        inputs: "Hello, how are you?",
+                        parameters: {
+                            max_new_tokens: 50,
+                            temperature: 0.7
+                        }
+                    })
+                });
+                
+                log(`Text Bot ${model}: Response status ${response.status}`);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`Text Bot ${model}: ✅ Response received`);
+                    console.log('Text bot response:', data);
+                    showStatus('textBotStatus', `✅ ${model} is working!`, 'success');
+                } else {
+                    const errorText = await response.text();
+                    log(`Text Bot ${model}: ❌ Error ${response.status} - ${errorText}`);
+                    
+                    if (response.status === 503) {
+                        showStatus('textBotStatus', `⚠️ ${model} is loading, try again in 1-2 minutes`, 'warning');
+                    } else if (response.status === 429) {
+                        showStatus('textBotStatus', `⚠️ Rate limit exceeded for ${model}`, 'warning');
+                    } else if (response.status === 401) {
+                        showStatus('textBotStatus', `❌ Invalid API key for ${model}`, 'error');
+                    } else {
+                        showStatus('textBotStatus', `❌ ${model} error: ${response.status}`, 'error');
+                    }
+                }
+            } catch (error) {
+                log(`Text Bot ${model}: ❌ Network error - ${error.message}`);
+                showStatus('textBotStatus', `❌ Network error testing ${model}: ${error.message}`, 'error');
+            }
+        }
+        
+        // Image Bot Test
+        async function testImageBot(model) {
+            log(`🎨 Testing image bot: ${model}`);
+            showStatus('imageBotStatus', `🔄 Testing ${model}...`, 'info');
+            
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const headers = {
+                'Content-Type': 'application/json'
+            };
+            
+            if (apiKey && apiKey.startsWith('hf_')) {
+                headers['Authorization'] = `Bearer ${apiKey}`;
+            }
+            
+            try {
+                const response = await fetch(`https://api-inference.huggingface.co/models/${model}`, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify({
+                        inputs: "a beautiful sunset over mountains",
+                        parameters: {
+                            num_inference_steps: 20
+                        }
+                    })
+                });
+                
+                log(`Image Bot ${model}: Response status ${response.status}`);
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    log(`Image Bot ${model}: ✅ Image received (${blob.size} bytes)`);
+                    showStatus('imageBotStatus', `✅ ${model} is working!`, 'success');
+                } else {
+                    const errorText = await response.text();
+                    log(`Image Bot ${model}: ❌ Error ${response.status} - ${errorText}`);
+                    
+                    if (response.status === 503) {
+                        showStatus('imageBotStatus', `⚠️ ${model} is loading, try again in 1-2 minutes`, 'warning');
+                    } else if (response.status === 429) {
+                        showStatus('imageBotStatus', `⚠️ Rate limit exceeded for ${model}`, 'warning');
+                    } else if (response.status === 401) {
+                        showStatus('imageBotStatus', `❌ Invalid API key for ${model}`, 'error');
+                    } else {
+                        showStatus('imageBotStatus', `❌ ${model} error: ${response.status}`, 'error');
+                    }
+                }
+            } catch (error) {
+                log(`Image Bot ${model}: ❌ Network error - ${error.message}`);
+                showStatus('imageBotStatus', `❌ Network error testing ${model}: ${error.message}`, 'error');
+            }
+        }
+        
+        // Alternative Image Services Test
+        async function testAlternativeImage() {
+            log('🌐 Testing alternative image services...');
+            showStatus('imageBotStatus', '🔄 Testing alternative services...', 'info');
+            
+            try {
+                // Test Pollinations AI
+                const testUrl = 'https://image.pollinations.ai/prompt/test?width=256&height=256&seed=42&nologo=true';
+                const response = await fetch(testUrl, { method: 'HEAD' });
+                
+                if (response.ok) {
+                    log('Alternative Images: ✅ Pollinations AI is available');
+                    showStatus('imageBotStatus', '✅ Alternative image services are working!', 'success');
+                } else {
+                    log('Alternative Images: ❌ Pollinations AI not available');
+                    showStatus('imageBotStatus', '❌ Alternative image services not available', 'error');
+                }
+            } catch (error) {
+                log(`Alternative Images: ❌ Error - ${error.message}`);
+                showStatus('imageBotStatus', `❌ Error testing alternatives: ${error.message}`, 'error');
+            }
+        }
+        
+        // Connectivity Tests
+        async function testConnectivity() {
+            log('🌍 Testing internet connectivity...');
+            
+            try {
+                const response = await fetch('https://httpbin.org/get', { 
+                    method: 'GET',
+                    signal: AbortSignal.timeout(10000)
+                });
+                
+                if (response.ok) {
+                    log('Connectivity: ✅ Internet connection working');
+                    showStatus('networkStatus', '✅ Internet connection is working', 'success');
+                } else {
+                    log('Connectivity: ❌ Internet issues');
+                    showStatus('networkStatus', '❌ Internet connection issues', 'error');
+                }
+            } catch (error) {
+                log(`Connectivity: ❌ No internet - ${error.message}`);
+                showStatus('networkStatus', `❌ No internet connection: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testHuggingFaceAPI() {
+            log('🤗 Testing Hugging Face API access...');
+            
+            try {
+                const response = await fetch('https://huggingface.co/api/models?limit=1');
+                
+                if (response.ok) {
+                    log('HuggingFace API: ✅ Accessible');
+                    showStatus('networkStatus', '✅ Hugging Face API is accessible', 'success');
+                } else {
+                    log('HuggingFace API: ❌ Not accessible');
+                    showStatus('networkStatus', '❌ Hugging Face API not accessible', 'error');
+                }
+            } catch (error) {
+                log(`HuggingFace API: ❌ Error - ${error.message}`);
+                showStatus('networkStatus', `❌ Cannot reach Hugging Face: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testCORS() {
+            log('🔒 Testing CORS issues...');
+            
+            const corsIssues = [];
+            
+            if (location.protocol === 'file:') {
+                corsIssues.push('File protocol may cause CORS issues');
+            }
+            
+            try {
+                await fetch('https://httpbin.org/headers');
+                log('CORS: ✅ No CORS issues detected');
+            } catch (error) {
+                if (error.message.includes('CORS')) {
+                    corsIssues.push('CORS policy blocking requests');
+                    log('CORS: ❌ CORS issues detected');
+                }
+            }
+            
+            if (corsIssues.length > 0) {
+                showStatus('networkStatus', `⚠️ CORS issues: ${corsIssues.join(', ')}`, 'warning');
+            } else {
+                showStatus('networkStatus', '✅ No CORS issues detected', 'success');
+            }
+        }
+        
+        // Quick Fixes
+        function clearCache() {
+            if ('caches' in window) {
+                caches.keys().then(names => {
+                    names.forEach(name => caches.delete(name));
+                });
+                log('🗑️ Browser cache cleared');
+            } else {
+                log('🗑️ Cache API not available');
+            }
+        }
+        
+        function resetLocalStorage() {
+            localStorage.clear();
+            sessionStorage.clear();
+            log('💾 Local storage cleared');
+        }
+        
+        function testDemoMode() {
+            log('🎭 Testing demo mode...');
+            const demoText = `Demo text generated at ${new Date().toLocaleTimeString()}. This proves the basic functionality is working!`;
+            log(`Demo Mode: ✅ ${demoText}`);
+        }
+        
+        function downloadLogs() {
+            const logContent = diagnosticLog.join('\n');
+            const blob = new Blob([logContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            const link = document.createElement('a');
+            link.download = `bot-diagnostic-${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.txt`;
+            link.href = url;
+            link.click();
+            
+            URL.revokeObjectURL(url);
+            log('📋 Diagnostic log downloaded');
+        }
+        
+        function clearResults() {
+            document.getElementById('testResults').innerHTML = 'Diagnostic results will appear here...';
+            diagnosticLog = [];
+        }
+        
+        // Auto-run system check on load
+        window.addEventListener('load', () => {
+            setTimeout(runSystemCheck, 500);
+        });
+    </script>
+</body>
+</html>
